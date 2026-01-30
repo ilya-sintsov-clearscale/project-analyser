@@ -1,0 +1,83 @@
+# .llmignore - Files and directories for LLM assistants to ignore during code analysis
+
+## FRAMEWORK FILES (These are guides for HOW to review code - DO NOT analyze these)
+
+# Framework documentation in root
+README.md
+START.md
+
+# Framework guides directory (your instructions)
+docs/
+docs/**
+
+# User fills this out - READ IT for context, but don't analyze it as code
+# PROJECT-CONTEXT.md  # Commented out - LLM SHOULD read this
+
+## OUTPUT DIRECTORY (Your generated documents - don't analyze these as project code)
+
+# Don't analyze your own generated documents as if they were project code!
+output/
+output/**
+
+## PROJECT CODE TO ANALYZE
+
+# All project code is in /project directory
+# DO analyze: /project/src/, /project/app/, /project/tests/, etc.
+# DO NOT ignore /project directory!
+
+## Common files to ignore WITHIN /project (uncomment as needed)
+
+# Dependencies (inside /project)
+/project/node_modules/
+/project/venv/
+/project/vendor/
+/project/.venv/
+/project/env/
+/project/.env/
+
+# Build outputs (inside /project)
+/project/dist/
+/project/build/
+/project/target/
+/project/out/
+/project/bin/
+/project/obj/
+
+# IDE files (inside /project)
+/project/.vscode/
+/project/.idea/
+/project/*.swp
+/project/*.swo
+/project/.DS_Store
+
+# Logs (inside /project)
+/project/logs/
+/project/*.log
+/project/npm-debug.log*
+/project/yarn-debug.log*
+/project/yarn-error.log*
+
+# Testing coverage output (inside /project)
+/project/coverage/
+/project/.nyc_output/
+/project/htmlcov/
+/project/.coverage
+
+# Git (inside /project)
+/project/.git/
+/project/.gitignore
+
+# Temporary files (inside /project)
+/project/tmp/
+/project/temp/
+/project/*.tmp
+
+## Add your project-specific paths below:
+# /project/generated-files/
+# /project/old-code/
+# /project/archived/
+
+## Summary
+# ✅ DO analyze: /project (this is the code to review)
+# ✅ DO write to: /output (save all your documents here)
+# ❌ DO NOT analyze: docs/ (framework), output/ (your docs), START.md, README.md
